@@ -20,6 +20,19 @@ hbs.registerPartials(
   path.join(__dirname, 'app_server', 'views', 'partials')
 );
 
+const tripDatabase = require('./app_server/models/db');
+const Trip = require('./app_server/models/travlr');
+
+app.get('/travel/trips.json', async (req, res, next) => {
+  try {
+    await tripDatabase.connect();
+    const trips = await Trip.find({}).select('-__v').sort({ code: 1 }).lean();
+    res.json(trips);
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

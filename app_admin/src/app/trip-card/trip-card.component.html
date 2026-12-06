@@ -1,0 +1,13 @@
+<article class="card h-100">
+  <div class="card-body">
+    <p class="text-secondary mb-1">{{ trip.code }}</p>
+    <h2 class="h4 card-title">{{ trip.name }}</h2>
+    <p>{{ trip.resort }}</p>
+    <p>{{ trip.length }} · Departs {{ trip.start | date:'mediumDate':'UTC' }}</p>
+    <p class="fw-semibold">{{ trip.perPerson | currency:'USD' }} per person</p>
+    <div [innerHTML]="trip.description"></div>
+  </div>
+  <div class="card-footer bg-white">
+    <a class="btn btn-outline-primary" [routerLink]="['/edit-trip', trip.code]">Edit Trip</a>
+  </div>
+</article>

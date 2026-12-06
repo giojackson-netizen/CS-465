@@ -1,0 +1,57 @@
+<main class="container py-4" style="max-width: 760px">
+  <h1 class="mb-4">{{ editCode ? 'Edit Trip' : 'Add Trip' }}</h1>
+
+  <form #form="ngForm" (ngSubmit)="save(form)">
+    <fieldset class="row g-3" [disabled]="saving || !ready">
+      <div class="col-sm-4">
+        <label class="form-label" for="code">Trip code</label>
+        <input id="code" name="code" class="form-control" [(ngModel)]="trip.code" [readonly]="!!editCode" required>
+      </div>
+      <div class="col-sm-8">
+        <label class="form-label" for="name">Trip name</label>
+        <input id="name" name="name" class="form-control" [(ngModel)]="trip.name" required>
+      </div>
+      <div class="col-sm-8">
+        <label class="form-label" for="resort">Resort</label>
+        <input id="resort" name="resort" class="form-control" [(ngModel)]="trip.resort" required>
+      </div>
+      <div class="col-sm-4">
+        <label class="form-label" for="length">Length</label>
+        <input id="length" name="length" class="form-control" [(ngModel)]="trip.length" placeholder="5 nights" required>
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="start">Departure date</label>
+        <input id="start" name="start" type="date" class="form-control" [(ngModel)]="trip.start" required>
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="price">Price per person ($)</label>
+        <input id="price" name="price" class="form-control" inputmode="decimal"
+               pattern="[0-9]+([.][0-9]{1,2})?" [(ngModel)]="trip.perPerson" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="image">Image filename</label>
+        <input id="image" name="image" class="form-control" [(ngModel)]="trip.image" placeholder="reef1.jpg" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="description">Description</label>
+        <textarea id="description" name="description" class="form-control" rows="3"
+                  [(ngModel)]="trip.description" required></textarea>
+      </div>
+    </fieldset>
+
+    @if (error) {
+      <p class="alert alert-danger mt-3" role="alert">{{ error }}</p>
+    }
+
+    <div class="mt-4">
+      <button class="btn btn-primary" type="submit" [disabled]="!ready || form.invalid || saving">
+        {{ saving ? 'Saving…' : (editCode ? 'Update Trip' : 'Save Trip') }}
+      </button>
+      @if (editCode) {
+        <button type="button" class="btn btn-outline-danger ms-2"
+                [disabled]="!ready || saving" (click)="deleteTrip()">Delete Trip</button>
+      }
+      <a class="btn btn-link" routerLink="/">Cancel</a>
+    </div>
+  </form>
+</main>

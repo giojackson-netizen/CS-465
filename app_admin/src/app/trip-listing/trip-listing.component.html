@@ -1,0 +1,19 @@
+<main class="container py-4">
+  <h1 class="mb-4">Travlr Getaways | Trip Administration</h1>
+  <p><a class="btn btn-primary" href="/add-trip">Add Trip</a></p>
+  @if (loading) {
+    <p>Loading trips…</p>
+  } @else if (error) {
+    <p class="alert alert-danger" role="alert">{{ error }}</p>
+  } @else {
+    <div class="row g-3">
+      @for (trip of trips; track trip.code) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <app-trip-card [trip]="trip"></app-trip-card>
+        </div>
+      } @empty {
+        <p>No trips are available.</p>
+      }
+    </div>
+  }
+</main>

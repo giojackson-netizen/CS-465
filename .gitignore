@@ -68,3 +68,10 @@ typings/
 *.code-workspace
 .DS_Store
 .env
+
+# Local secrets and build output
+.env
+.env.*
+node_modules/
+dist/
+.angular/

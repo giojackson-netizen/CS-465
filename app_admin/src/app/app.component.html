@@ -1,1 +1,5 @@
+@if (session7.token()) {
+<div style="padding:12px;text-align:right"><button type="button" (click)="session7.logout()">Log out</button></div>
 <router-outlet></router-outlet>
+
+} @else { <travlr-login></travlr-login> }

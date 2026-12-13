@@ -1,0 +1,447 @@
+{
+  "info": {
+    "name": "Travlr Module 7",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registration requires setup key",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\",\"name\":\"Module Seven Tester\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([403]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create mock admin or reuse account",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Admin-Setup",
+            "value": "{{setup}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\",\"name\":\"Module Seven Tester\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([201,409]);});",
+              "if(pm.response.code===201) pm.test(\"Registration token\",()=>pm.expect(pm.response.json().token).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject wrong password",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"invalid-demo-password\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([401]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public trips",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/trips",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([200]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject anonymous POST",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/trips",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([401]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject anonymous PUT",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:3000/api/trips/{{code}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([401]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject anonymous DELETE",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:3000/api/trips/{{code}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([401]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid token",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/trips",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer invalid"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([401]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Log in",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([200]);});",
+              "pm.test(\"Login token\",()=>{const t=pm.response.json().token;pm.expect(t).to.be.a(\"string\");pm.collectionVariables.set(\"jwt\",t);pm.collectionVariables.set(\"code\",\"M\"+Math.random().toString(36).slice(2,7).toUpperCase());});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/api/trips",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"{{code}}\",\"name\":\"Demo Trip\",\"length\":\"3 nights\",\"start\":\"2027-05-01\",\"resort\":\"Demo Resort\",\"perPerson\":\"500\",\"image\":\"reef1.jpg\",\"description\":\"Disposable test trip\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([201]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/trips/{{code}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([200]);});",
+              "pm.test(\"Created trip\",()=>pm.expect(pm.response.text()).to.include(\"Demo Trip\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:3000/api/trips/{{code}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"{{code}}\",\"name\":\"Edited Demo\",\"length\":\"3 nights\",\"start\":\"2027-05-01\",\"resort\":\"Demo Resort\",\"perPerson\":\"500\",\"image\":\"reef1.jpg\",\"description\":\"Disposable test trip\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([200,201]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check edit",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/trips/{{code}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([200]);});",
+              "pm.test(\"Edited trip\",()=>pm.expect(pm.response.text()).to.include(\"Edited Demo\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete test trip",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:3000/api/trips/{{code}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([204]);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm removal",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/api/trips/{{code}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", function(){pm.expect(pm.response.code).to.be.oneOf([404]);});",
+              "pm.collectionVariables.unset(\"jwt\");"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

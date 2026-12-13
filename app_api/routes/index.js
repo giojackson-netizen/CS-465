@@ -2,6 +2,7 @@ const router = require('express').Router();
 const trips = require('../controllers/trips');
 const writes = require('../controllers/trip-writes');
 
+require('../security')(router);
 router.get('/trips', trips.tripsList);
 router.post('/trips', writes.tripsAdd);
 
